@@ -44,8 +44,6 @@ persistencia: interfaz RepositorioPartida + RepositorioArchivo (serialización b
 
 
 
-Diagrama UML: docs/diagrama-clases.mermaid (pégalo en https://mermaid.live para exportarlo como imagen).
-
 
 
 Técnica de código limpio elegida: KISS (+ DRY) Cada clase tiene una responsabilidad simple; métodos cortos y con nombres descriptivos. DRY: el formato de coordenadas está en un solo lugar (JuegoException.etiqueta) y la validación de estado en Casilla.descubrir().
