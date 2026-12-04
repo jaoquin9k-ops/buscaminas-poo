@@ -1,0 +1,4 @@
+target/
+partida.dat
+nbproject/private/
+*.class

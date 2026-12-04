@@ -1,0 +1,88 @@
+classDiagram
+    direction LR
+
+    class Representable {
+        <<interface>>
+        +representar() String
+        +representarRevelada() String
+    }
+    class RepositorioPartida {
+        <<interface>>
+        +guardar(Juego)
+        +cargar() Juego
+        +existe() boolean
+    }
+    class Casilla {
+        <<abstract>>
+        -int fila
+        -int columna
+        -boolean descubierta
+        -boolean marcada
+        +descubrir()
+        +revelar()
+        +alternarMarca()
+        +esMina()* boolean
+        +esVacia()* boolean
+        #simboloDescubierta()* String
+    }
+    class CasillaMina
+    class CasillaSegura {
+        -int minasAdyacentes
+    }
+    class Tablero {
+        -int tamanio
+        -int totalMinas
+        -Casilla[][] casillas
+        +descubrir(fila, columna) boolean
+        +alternarMarca(fila, columna)
+        +haGanado() boolean
+    }
+    class Jugador {
+        -String nombre
+        -int jugadas
+    }
+    class Juego {
+        -EstadoJuego estado
+        +descubrir(fila, columna)
+        +alternarMarca(fila, columna)
+    }
+    class EstadoJuego {
+        <<enumeration>>
+        EN_CURSO
+        VICTORIA
+        DERROTA
+    }
+    class RepositorioArchivo
+    class VistaConsola {
+        +mostrarTablero(Tablero, boolean)
+        +pedirTexto(String) String
+        +pedirOpcion(String) int
+    }
+    class ControladorJuego {
+        +iniciar()
+    }
+    class Coordenada {
+        +parsear(String) Coordenada
+    }
+    class JuegoException
+    class CasillaYaDescubiertaException
+    class CasillaMarcadaException
+    class CoordenadaInvalidaException
+
+    Representable <|.. Casilla
+    Casilla <|-- CasillaMina
+    Casilla <|-- CasillaSegura
+    Tablero "1" *-- "100" Casilla : composición
+    Juego "1" *-- "1" Tablero
+    Juego "1" o-- "1" Jugador
+    Juego --> EstadoJuego
+    RepositorioPartida <|.. RepositorioArchivo
+    RepositorioArchivo ..> Juego : serializa
+    ControladorJuego --> Juego
+    ControladorJuego --> VistaConsola
+    ControladorJuego --> RepositorioPartida
+    ControladorJuego ..> Coordenada
+    VistaConsola ..> Tablero : consulta
+    JuegoException <|-- CasillaYaDescubiertaException
+    JuegoException <|-- CasillaMarcadaException
+    JuegoException <|-- CoordenadaInvalidaException
